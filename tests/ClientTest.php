@@ -50,6 +50,17 @@ final class ClientTest extends TestCase
         $this->assertSame('application/json', $this->sent[0]['request']->getHeaderLine('Accept'));
     }
 
+    public function test_it_talks_to_nightround_app_when_given_only_a_token(): void
+    {
+        $stack = HandlerStack::create(new MockHandler([self::json(['data' => ['id' => 7]])]));
+        $stack->push(Middleware::history($this->sent));
+
+        Client::withToken('secret-token', new Guzzle(['handler' => $stack]))->monitor(7);
+
+        $this->assertSame('GET https://www.nightround.app/api/v1/monitors/7', $this->sentLine(0));
+        $this->assertSame('Bearer secret-token', $this->sent[0]['request']->getHeaderLine('Authorization'));
+    }
+
     public function test_it_reads_every_page_of_monitors(): void
     {
         $client = $this->client(

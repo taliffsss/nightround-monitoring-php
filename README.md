@@ -19,7 +19,8 @@ Create a team API token under **Team → API tokens**. Give it "Can make changes
 ```php
 use Nightround\Monitoring\Client;
 
-$monitoring = new Client('https://your-nightround-address', getenv('MONITORING_TOKEN'));
+$monitoring = Client::withToken(getenv('MONITORING_TOKEN'));   // https://www.nightround.app
+// running your own installation: new Client('https://your-host', getenv('MONITORING_TOKEN'))
 
 $monitor = $monitoring->createMonitor(['url' => 'https://example.com', 'check_interval_minutes' => 5]);
 

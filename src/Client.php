@@ -10,7 +10,7 @@ use Nightround\Monitoring\Exceptions\ApiException;
 use Nightround\Monitoring\Exceptions\ValidationException;
 
 /**
- * $monitoring = new Client('https://app.example.com', 'TEAM-API-TOKEN');
+ * $monitoring = Client::withToken('TEAM-API-TOKEN');   // or new Client('https://your-own-host', 'TEAM-API-TOKEN')
  * $monitor = $monitoring->createMonitor(['url' => 'https://example.com']);
  *
  * Every method throws ApiException when the API cannot be reached or refuses, and its
@@ -18,6 +18,9 @@ use Nightround\Monitoring\Exceptions\ValidationException;
  */
 class Client
 {
+    /** The hosted service. */
+    public const URL = 'https://www.nightround.app';
+
     private ClientInterface $http;
 
     private string $api;
@@ -29,6 +32,14 @@ class Client
     {
         $this->api = rtrim($baseUrl, '/').'/api/v1/';
         $this->http = $http ?? new Guzzle(['timeout' => 30]);
+    }
+
+    /**
+     * A client of the hosted service at Client::URL: all it needs is your team's API token.
+     */
+    public static function withToken(string $token, ?ClientInterface $http = null): self
+    {
+        return new self(self::URL, $token, $http);
     }
 
     /** @return list<array<string, mixed>> */

@@ -1,6 +1,7 @@
 {
     "name": "nightround/monitoring-php",
     "description": "PHP client for the Nightround website monitoring API: monitors, history, incidents, maintenance, snoozes, scheduled tasks and reseller teams.",
+    "homepage": "https://www.nightround.app",
     "keywords": [
         "monitoring",
         "uptime",
