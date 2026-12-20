@@ -41,7 +41,7 @@ final class ClientTest extends TestCase
         return trim($request->getMethod().' '.$request->getUri().' '.$request->getBody());
     }
 
-    public function testItSendsTheTokenToTheApiEvenWithAnHttpClientOfYourOwn(): void
+    public function test_it_sends_the_token_to_the_api_even_with_an_http_client_of_your_own(): void
     {
         $this->client(self::json(['data' => ['id' => 7]]))->monitor(7);
 
@@ -50,7 +50,7 @@ final class ClientTest extends TestCase
         $this->assertSame('application/json', $this->sent[0]['request']->getHeaderLine('Accept'));
     }
 
-    public function testItReadsEveryPageOfMonitors(): void
+    public function test_it_reads_every_page_of_monitors(): void
     {
         $client = $this->client(
             self::json(['data' => [['id' => 7]], 'meta' => ['current_page' => 1, 'last_page' => 2]]),
@@ -60,7 +60,7 @@ final class ClientTest extends TestCase
         $this->assertSame([7, 8], array_column($client->monitors(), 'id'));
     }
 
-    public function testItReportsWhatWasWrongWithTheData(): void
+    public function test_it_reports_what_was_wrong_with_the_data(): void
     {
         try {
             $this->client(self::json(['message' => 'The url field is required.', 'errors' => ['url' => ['The url field is required.']]], 422))->createMonitor([]);
@@ -71,7 +71,7 @@ final class ClientTest extends TestCase
         }
     }
 
-    public function testItTurnsAServerThatCannotBeReachedIntoAnApiException(): void
+    public function test_it_turns_a_server_that_cannot_be_reached_into_an_api_exception(): void
     {
         $client = $this->client(new ConnectException('Could not resolve host', new Request('GET', 'monitors')));
 
@@ -84,7 +84,7 @@ final class ClientTest extends TestCase
         }
     }
 
-    public function testItNeverFollowsARedirectWithYourToken(): void
+    public function test_it_never_follows_a_redirect_with_your_token(): void
     {
         $client = $this->client(new Response(301, ['Location' => 'https://elsewhere.test/api/v1/monitors']), self::json(['data' => []]));
 
@@ -99,7 +99,7 @@ final class ClientTest extends TestCase
         $this->assertCount(1, $this->sent);
     }
 
-    public function testItRejectsAnAnswerThatIsNotFromTheApi(): void
+    public function test_it_rejects_an_answer_that_is_not_from_the_api(): void
     {
         $this->expectException(ApiException::class);
         $this->expectExceptionMessage('base URL');
@@ -107,7 +107,7 @@ final class ClientTest extends TestCase
         $this->client(new Response(200, ['Content-Type' => 'text/html'], '<!DOCTYPE html><title>Sign in</title>'))->monitor(7);
     }
 
-    public function testItSnoozesAndWakesAlerts(): void
+    public function test_it_snoozes_and_wakes_alerts(): void
     {
         $client = $this->client(
             self::json(['data' => ['id' => 3, 'subject' => null, 'until' => '2026-12-20T12:00:00+00:00']], 201),
@@ -127,7 +127,7 @@ final class ClientTest extends TestCase
         $this->assertSame('DELETE https://monitoring.test/api/v1/monitors/7/snooze?subject=uptime', $this->sentLine(3));
     }
 
-    public function testItManagesAResellersClientTeams(): void
+    public function test_it_manages_a_resellers_client_teams(): void
     {
         $client = $this->client(
             self::json(['data' => [['id' => 5, 'name' => 'Client Ltd', 'monitors' => 0]]]),
@@ -147,7 +147,7 @@ final class ClientTest extends TestCase
         $this->assertSame('DELETE https://monitoring.test/api/v1/reseller/teams/6', $this->sentLine(3));
     }
 
-    public function testItHoldsAlertsDuringADeploy(): void
+    public function test_it_holds_alerts_during_a_deploy(): void
     {
         $client = $this->client(self::json(['data' => ['id' => 3]], 201), new Response(204));
 
