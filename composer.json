@@ -1,0 +1,34 @@
+{
+    "name": "nightround/monitoring-php",
+    "description": "PHP client for the Nightround website monitoring API: monitors, history, incidents, maintenance, snoozes, scheduled tasks and reseller teams.",
+    "keywords": [
+        "monitoring",
+        "uptime",
+        "status",
+        "api client",
+        "nightround"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nightround\\Monitoring\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nightround\\Monitoring\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
